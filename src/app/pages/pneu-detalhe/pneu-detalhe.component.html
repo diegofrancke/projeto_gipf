@@ -1,0 +1,67 @@
+<div class="min-h-screen flex flex-col" style="background: linear-gradient(to bottom, #FFFFFF, #65C1FF);">
+  <!-- Header -->
+  <header class="py-3 px-4 shadow-lg" style="background-color: #176498; color: white;">
+    <div class="container mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="assets/perfil_on.png" alt="Perfil" class="w-10 h-10">
+        <span class="text-lg font-semibold">{{ currentUser?.username || 'Nome de Usuário' }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto p-6 max-w-md">
+    <!-- Title -->
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold" style="color: #176498;">Nº Fogo: {{ numeroFogo }}</h2>
+    </div>
+
+    <!-- Info Table -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
+      <table class="w-full">
+        <tbody>
+          <tr 
+            *ngFor="let info of infos; let i = index"
+            [class.bg-gray-50]="i % 2 === 0"
+          >
+            <td class="py-3 px-4 font-semibold" style="color: #176498;">{{ info.label }}</td>
+            <td class="py-3 px-4 text-right font-semibold" style="color: #176498;">{{ info.value }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Atualizar Button -->
+    <div class="text-center">
+      <button
+        (click)="atualizar()"
+        class="bg-secondary hover:bg-secondary-dark text-primary font-bold py-4 px-12 rounded-xl transition-colors duration-200 text-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)]"
+      >
+        Atualizar
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer class="p-4 shadow-lg" style="background-color: #0d3d56; color: white;">
+    <div class="container mx-auto flex items-center justify-between max-w-2xl">
+      <button
+        (click)="voltar()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button
+        (click)="logout()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</div>

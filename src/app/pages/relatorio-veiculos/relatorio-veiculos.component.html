@@ -1,0 +1,141 @@
+<div class="min-h-screen bg-gradient-to-b from-white to-[#65C1FF] py-8 px-4">
+  <!-- Header -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="flex items-center justify-between mb-6">
+      <button
+        (click)="voltar()"
+        class="text-[#176498] hover:text-[#0d3d56] font-medium flex items-center gap-2 print:hidden"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Voltar
+      </button>
+
+      <button
+        (click)="imprimirRelatorio()"
+        class="bg-[#176498] text-white px-6 py-2 rounded-lg font-medium
+               hover:bg-[#0d3d56] transition-colors shadow-[0_4px_6px_rgba(0,0,0,0.3)] print:hidden"
+      >
+        <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+        </svg>
+        Imprimir
+      </button>
+    </div>
+    
+    <h1 class="text-4xl font-bold text-[#176498] text-center">Relatório de Veículos</h1>
+    <p class="text-center text-gray-700 mt-2 text-lg">{{ mesNome }} / {{ ano }}</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <!-- Total Vehicles -->
+      <div class="bg-white rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Total de Veículos</p>
+            <p class="text-3xl font-bold text-[#176498] mt-2">{{ totalVeiculos }}</p>
+          </div>
+          <svg class="w-12 h-12 text-[#176498] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Vehicles OK -->
+      <div class="bg-white rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Veículos OK</p>
+            <p class="text-3xl font-bold text-green-600 mt-2">{{ veiculosOk }}</p>
+          </div>
+          <svg class="w-12 h-12 text-green-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Vehicles Alert -->
+      <div class="bg-white rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Veículos em Alerta</p>
+            <p class="text-3xl font-bold text-yellow-600 mt-2">{{ veiculosAlerta }}</p>
+          </div>
+          <svg class="w-12 h-12 text-yellow-600 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Total Mileage -->
+      <div class="bg-white rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm font-medium">Km Total do Mês</p>
+            <p class="text-3xl font-bold text-[#176498] mt-2">{{ totalQuilometragem.toLocaleString() }}</p>
+          </div>
+          <svg class="w-12 h-12 text-[#176498] opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicles Table -->
+  <div class="max-w-7xl mx-auto">
+    <div class="bg-white rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.3)] overflow-hidden">
+      <div class="px-6 py-4 bg-[#176498] text-white">
+        <h2 class="text-2xl font-bold">Detalhamento por Veículo</h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-100 border-b-2 border-gray-300">
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Placa</th>
+              <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Modelo</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Total Pneus</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Pneus OK</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Pneus Alerta</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Manutenção</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Km do Mês</th>
+              <th class="px-6 py-4 text-center text-sm font-bold text-gray-700">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr *ngFor="let veiculo of veiculos" class="hover:bg-gray-50">
+              <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ veiculo.placa }}</td>
+              <td class="px-6 py-4 text-sm text-gray-700">{{ veiculo.modelo }}</td>
+              <td class="px-6 py-4 text-sm text-gray-700 text-center">{{ veiculo.totalPneus }}</td>
+              <td class="px-6 py-4 text-sm text-center">
+                <span class="text-green-600 font-semibold">{{ veiculo.pneusOk }}</span>
+              </td>
+              <td class="px-6 py-4 text-sm text-center">
+                <span class="text-yellow-600 font-semibold">{{ veiculo.pneusAlerta }}</span>
+              </td>
+              <td class="px-6 py-4 text-sm text-center">
+                <span [class]="veiculo.manutencaoEmDia ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'">
+                  {{ veiculo.manutencaoEmDia ? 'Em dia' : 'Em atraso' }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-700 text-center">{{ veiculo.quilometragemMes.toLocaleString() }}</td>
+              <td class="px-6 py-4 text-sm text-center">
+                <span [class]="getStatusClass(veiculo)" class="px-3 py-1 rounded-full text-xs font-semibold">
+                  {{ getStatusVeiculo(veiculo) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

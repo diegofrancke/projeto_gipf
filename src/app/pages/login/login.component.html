@@ -1,0 +1,68 @@
+<div class="min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(to bottom, #FFFFFF, #65C1FF);">
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="flex justify-center mb-8">
+      <img src="assets/logo.svg" alt="Logo Gestão de Pneus" class="w-48 h-auto">
+    </div>
+
+    <!-- Login Form -->
+    <form (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Username Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Usuário"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors text-lg"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Password Input -->
+      <div>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Senha"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors text-lg"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="text-red-200 text-center text-sm bg-red-500/20 rounded-lg p-3">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        [disabled]="isLoading"
+        class="w-full bg-secondary hover:bg-secondary-dark text-primary font-bold py-4 rounded-xl transition-colors duration-200 text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_6px_rgba(0,0,0,0.3)]"
+      >
+        <span *ngIf="!isLoading">Entrar</span>
+        <span *ngIf="isLoading">Entrando...</span>
+      </button>
+
+      <!-- Links -->
+      <div class="space-y-3 text-center">
+        <a
+          routerLink="/cadastrar"
+          class="block text-lg font-bold underline transition-colors"
+          style="color: #176498;"
+        >
+          Cadastrar
+        </a>
+        <a
+          routerLink="/alterar-senha"
+          class="block text-sm underline transition-colors"
+          style="color: #176498;"
+        >
+          Esqueceu a senha?
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

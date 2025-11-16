@@ -1,0 +1,82 @@
+<div class="min-h-screen flex flex-col" style="background: linear-gradient(to bottom, #FFFFFF, #65C1FF);">
+  <!-- Header -->
+  <header class="py-3 px-4 shadow-lg" style="background-color: #176498; color: white;">
+    <div class="container mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="assets/perfil_on.png" alt="Perfil" class="w-10 h-10">
+        <span class="text-lg font-semibold">{{ currentUser?.username || 'Nome de Usuário' }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto p-6 max-w-2xl">
+    <!-- Search Box -->
+    <div class="mb-6">
+      <input
+        type="text"
+        [(ngModel)]="searchPlaca"
+        placeholder="Pesquisar Placa"
+        class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors text-lg"
+      />
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <table class="w-full">
+        <thead>
+          <tr style="background-color: #176498; color: white;">
+            <th class="py-3 px-4 text-left font-bold">Veículo</th>
+            <th class="py-3 px-4 text-left font-bold">Placa</th>
+            <th class="py-3 px-4 text-left font-bold">Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr 
+            *ngFor="let vehicle of filteredVehicles; let i = index"
+            (click)="selectVehicle(vehicle.placa)"
+            class="cursor-pointer hover:bg-gray-100 transition-colors"
+            [class.bg-gray-50]="i % 2 === 0"
+          >
+            <td class="py-3 px-4 font-semibold" style="color: #176498;">{{ vehicle.modelo }}</td>
+            <td class="py-3 px-4 font-semibold" style="color: #176498;">{{ vehicle.placa }}</td>
+            <td class="py-3 px-4">
+              <span 
+                class="px-3 py-1 rounded-lg font-semibold text-sm"
+                [class.bg-green-200]="vehicle.situacao === 'OK'"
+                [class.text-green-800]="vehicle.situacao === 'OK'"
+                [class.bg-red-200]="vehicle.situacao === 'ALERTA'"
+                [class.text-red-800]="vehicle.situacao === 'ALERTA'"
+              >
+                {{ vehicle.situacao }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer class="p-4 shadow-lg" style="background-color: #0d3d56; color: white;">
+    <div class="container mx-auto flex items-center justify-between max-w-2xl">
+      <button
+        (click)="goBack()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button
+        (click)="logout()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,136 @@
+<div class="min-h-screen flex flex-col" style="background: linear-gradient(to bottom, #FFFFFF, #65C1FF);">
+  <!-- Header -->
+  <header class="py-3 px-4 shadow-lg" style="background-color: #176498; color: white;">
+    <div class="container mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <img src="assets/perfil_on.png" alt="Perfil" class="w-10 h-10">
+        <span class="text-lg font-semibold">{{ currentUser?.username || 'Nome de Usuário' }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto p-6 max-w-md">
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-center mb-8" style="color: #176498;">Novo Veículo</h1>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()" class="space-y-4">
+      <!-- Marca Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="marca"
+          name="marca"
+          placeholder="Marca"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Modelo Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="modelo"
+          name="modelo"
+          placeholder="Modelo"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Placa Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="placa"
+          name="placa"
+          placeholder="Placa"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Ano Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="ano"
+          name="ano"
+          placeholder="Ano"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Quilometragem Input -->
+      <div>
+        <input
+          type="text"
+          [(ngModel)]="quilometragem"
+          name="quilometragem"
+          placeholder="Quilometragem"
+          class="w-full px-6 py-4 bg-background-light border-2 border-primary rounded-xl text-gray-700 placeholder-gray-500 focus:outline-none focus:border-primary-dark transition-colors"
+          [disabled]="isLoading"
+        />
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="text-red-600 text-center text-sm bg-red-100 rounded-lg p-3">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="successMessage" class="text-green-600 text-center text-sm bg-green-100 rounded-lg p-3">
+        {{ successMessage }}
+      </div>
+
+      <!-- Cadastrar Button -->
+      <button
+        type="submit"
+        [disabled]="isLoading"
+        class="w-full bg-secondary hover:bg-secondary-dark text-primary font-bold py-4 rounded-xl transition-colors duration-200 text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_6px_rgba(0,0,0,0.3)]"
+      >
+        <span *ngIf="!isLoading">Cadastrar</span>
+        <span *ngIf="isLoading">Cadastrando...</span>
+      </button>
+
+      <!-- Cancel Button -->
+      <div class="text-center mt-4">
+        <button
+          type="button"
+          (click)="onCancel()"
+          [disabled]="isLoading"
+          class="text-sm underline transition-colors disabled:opacity-50"
+          style="color: #176498;"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer class="p-4 shadow-lg" style="background-color: #0d3d56; color: white;">
+    <div class="container mx-auto flex items-center justify-between max-w-2xl">
+      <button
+        (click)="voltar()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button
+        (click)="logout()"
+        class="flex flex-col items-center space-y-1 hover:text-secondary transition-colors"
+      >
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+</div>

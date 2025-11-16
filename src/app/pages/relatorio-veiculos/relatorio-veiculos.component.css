@@ -1,0 +1,10 @@
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  .bg-gradient-to-b {
+    background: white !important;
+  }
+}
